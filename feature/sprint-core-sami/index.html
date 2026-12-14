@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevSprint · Tauler de Tasques</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <span class="pill">🚀 Sprint Backlog Actiu</span>
+        <h1 id="app-title">DevSprint</h1>
+        <p id="app-subtitle" class="muted">Gestiona tasques, bugs i desplegaments de l'equip</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-theme" type="button" class="btn-secondary">🎨 Tema</button>
+        <button id="btn-share" type="button" class="btn-secondary">📋 Copiar resum</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Total tasques</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pendents (To Do)</span>
+        <strong id="stat-pending">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Completades (Done)</span>
+        <strong id="stat-completed">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Progrés</span>
+        <strong id="stat-progress">0%</strong>
+      </div>
+    </section>
+
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <section class="controls-panel">
+      <form id="add-form" class="add-form">
+        <input name="title" type="text" placeholder="Ex: Integrar OAuth amb GitHub, Optimitzar SQL..." required>
+        <select name="module">
+          <option value="Frontend">Frontend</option>
+          <option value="Backend">Backend</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Database">Database</option>
+          <option value="QA / Bug">QA / Bug</option>
+        </select>
+        <input name="points" type="number" min="1" max="50" value="3" title="Punts d'història o hores estimades">
+        <button id="btn-submit" type="submit" class="btn-primary">Afegir al sprint</button>
+      </form>
+
+      <div class="filters-row">
+        <input id="search-input" type="search" placeholder="🔍 Cerca tasques per nom o mòdul... (Ctrl+K)">
+        <select id="filter-status">
+          <option value="all">Tots els estats</option>
+          <option value="pending">Només pendents</option>
+          <option value="completed">Només completades</option>
+        </select>
+      </div>
+    </section>
+
+    <main>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state hidden">No hi ha tasques al sprint. Afegeix la primera user story o bug! 💻</p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
